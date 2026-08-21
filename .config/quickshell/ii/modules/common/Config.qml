@@ -166,7 +166,7 @@ Singleton {
                     property JsonObject githubHeatmap: JsonObject {
                         property bool enable: true
                         property string placementStrategy: "free"
-                        property string username: "hessoruby"
+                        property string username: "__MYARCH_GITHUB_USERNAME__"
                         property int workspace: 0
                         property real x: 80
                         property real y: 120

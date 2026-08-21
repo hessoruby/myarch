@@ -77,7 +77,7 @@ AbstractBackgroundWidget {
             Image {
                 id: portrait
                 anchors.fill: parent
-                source: "file:///home/hessoruby/.local/share/itch-widget/profile.jpg"
+                source: "file://" + Quickshell.env("HOME") + "/.local/share/itch-widget/profile.jpg"
                 fillMode: Image.PreserveAspectCrop
                 asynchronous: true
                 cache: false

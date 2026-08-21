@@ -39,3 +39,25 @@ Supported formats are MP4, WebM, MKV, MOV, AVI, and GIF. Press
 The tracked paths mirror their locations under `$HOME`, making it clear where
 each customization belongs. Review differences before copying these files onto
 another installation.
+
+## Install
+
+Clone the repository and run:
+
+```bash
+./install.sh
+```
+
+The installer copies only the tracked customization files. Existing files are
+backed up under `~/.local/state/myarch-backups/` before replacement. Set a
+different GitHub username for the heatmap if it does not match your Linux user:
+
+```bash
+MYARCH_GITHUB_USERNAME=your-github-name ./install.sh
+```
+
+Preview the operation without changing files:
+
+```bash
+./install.sh --dry-run
+```

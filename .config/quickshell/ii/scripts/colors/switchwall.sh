@@ -125,7 +125,7 @@ create_restore_script() {
 pkill -x mpvpaper 2>/dev/null || true
 
 for monitor in \$(hyprctl monitors -j | jq -r '.[] | .name'); do
-    /home/hessoruby/.local/bin/mpvpaper -o "$VIDEO_OPTS" "\$monitor" "$video_path" &
+    \$HOME/.local/bin/mpvpaper -o "$VIDEO_OPTS" "\$monitor" "$video_path" &
     sleep 0.1
 done
 
