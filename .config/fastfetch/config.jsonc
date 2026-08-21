@@ -5,12 +5,12 @@
     "type": "auto",
     "padding": {
       "top": 1,
-      "left": 2
+      "left": 1
     }
   },
 
   "display": {
-    "separator": "    "
+    "separator": "  󰁔  "
   },
 
   "modules": [
@@ -43,6 +43,12 @@
       "type": "packages",
       "key": "󰏖  Packages",
       "keyColor": "yellow"
+    },
+    {
+      "type": "command",
+      "key": "󰅐  Boot",
+      "keyColor": "green",
+      "text": "systemd-analyze 2>/dev/null | head -n 1 | sed 's/.*= //'"
     },
     "break",
     {
@@ -80,6 +86,23 @@
       "type": "swap",
       "key": "󰓡  zram",
       "keyColor": "yellow"
+    },
+    {
+      "type": "disk",
+      "key": "󰋊  Root",
+      "keyColor": "cyan",
+      "folders": "/"
+    },
+    {
+      "type": "battery",
+      "key": "󰁹  Battery",
+      "keyColor": "green"
+    },
+    {
+      "type": "localip",
+      "key": "󰩟  Network",
+      "keyColor": "blue",
+      "showIpv6": false
     },
     "break",
     "colors"

@@ -33,12 +33,18 @@ if status is-interactive
     alias livewall '$HOME/.config/hypr/custom/scripts/toggle_live_wallpaper.sh'
 
     if test "$TERM" != "linux"
-        alias ls 'eza --icons=auto'
+        alias ls 'eza --icons=auto --group-directories-first'
+        alias ll 'eza -lah --icons=auto --group-directories-first --git'
+        alias lt 'eza --tree --level=2 --icons=auto --group-directories-first'
     end
     if test "$TERM" = "xterm-kitty"
         alias ssh 'kitten ssh'
     end
-/home/hessoruby/.config/fastfetch/random_logo.fish
+    # One reliable dashboard per real Kitty window. Nested shells stay clean.
+    if test "$TERM" = "xterm-kitty"; and not set -q FASTFETCH_SHOWN
+        set -gx FASTFETCH_SHOWN 1
+        fastfetch
+    end
 end
 
 

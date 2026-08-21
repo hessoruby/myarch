@@ -14,8 +14,9 @@ Quickshell setup.
 - VR / Meta Quest 3 Mixed Reality launcher (`Super+F11` or `vr` alias)
 - Quickshell GitHub contribution heatmap
 - Customized clock, alarm, itch.io widget, lock screen, and background layout
-- Fastfetch sysinfo layout with dual GPU (Intel UHD + NVIDIA RTX 4050) & zram swap
-- Interactive Fish shell configuration with custom workflow aliases
+- Fastfetch system dashboard with boot time, dual GPUs, zram, disk, battery, and network status
+- Interactive Fish shell with a single startup dashboard, Starship, workflow aliases, and enhanced `eza` commands
+- Kitty layout with tuned opacity, padding, tabs, splits, navigation, and font sizing
 
 ## Keybindings & Shortcuts
 
