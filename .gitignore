@@ -1,0 +1,21 @@
+# Personal media and generated wallpaper data
+*.mp4
+*.webm
+*.mkv
+*.mov
+*.avi
+*.gif
+mpvpaper_thumbnails/
+
+# Secrets and local state
+*.env
+*.key
+*.pem
+*token*
+.cache/
+.local/state/
+
+# Editor and OS noise
+.DS_Store
+*.swp
+*~

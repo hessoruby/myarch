@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if (($# != 1)); then
+    printf 'Usage: add-live-wallpaper /path/to/video\n' >&2
+    exit 2
+fi
+
+source_file="$(realpath -- "$1")"
+case "${source_file,,}" in
+    *.mp4|*.webm|*.mkv|*.mov|*.avi|*.gif) ;;
+    *)
+        printf 'Unsupported file type. Use MP4, WebM, MKV, MOV, AVI, or GIF.\n' >&2
+        exit 2
+        ;;
+esac
+
+if [[ ! -f "$source_file" || ! -r "$source_file" ]]; then
+    printf 'Cannot read file: %s\n' "$source_file" >&2
+    exit 1
+fi
+
+wall_dir="$HOME/.local/share/live-wallpapers"
+mkdir -p "$wall_dir"
+cp -- "$source_file" "$wall_dir/"
+printf 'Added %s\nPress Super+Insert to cycle to it.\n' "$(basename "$source_file")"
