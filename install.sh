@@ -46,7 +46,9 @@ done
 
 if ! $dry_run; then
     config_file="$HOME/.config/quickshell/ii/modules/common/Config.qml"
-    sed -i "s/__MYARCH_GITHUB_USERNAME__/${github_username//\//\\/}/g" "$config_file"
+    if [[ -f "$config_file" ]]; then
+        sed -i "s/__MYARCH_GITHUB_USERNAME__/${github_username//\//\\/}/g" "$config_file"
+    fi
     printf 'Installed successfully. Backups, when needed: %s\n' "$backup_root"
     printf 'Add live wallpapers with: add-live-wallpaper /path/to/video.mp4\n'
 fi

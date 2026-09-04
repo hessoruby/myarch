@@ -85,3 +85,23 @@ Preview the operation without changing files:
 ```bash
 ./install.sh --dry-run
 ```
+
+## Credits & Acknowledgements
+
+This setup is built on top of and inspired by incredible projects from the open-source and Linux ricing communities:
+
+- **[end-4 / dots-hyprland](https://github.com/end-4/dots-hyprland)** (`illogical-impulse`) — Base Hyprland & Quickshell desktop environment, dynamic theming architecture, and custom configuration structure.
+- **[Hyprland](https://github.com/hyprwm/Hyprland)** by Vaxry & contributors — Dynamic tiling Wayland compositor.
+- **[Quickshell](https://github.com/outfoxxed/quickshell)** by Outfoxxed — Highly flexible QtQuick/QML desktop shell framework.
+- **[Matugen](https://github.com/InioX/matugen)** by InioX — Material You color palette generator for dynamic wallpaper-matching themes.
+- **[mpvpaper](https://github.com/GhostNaN/mpvpaper)** by GhostNaN — Video wallpaper utility for Wayland.
+- **[hyprsunset](https://github.com/hyprwm/hyprsunset)** — Blue light filter & color temperature utility for Hyprland.
+- **[cava](https://github.com/karlstav/cava)** by Karl Stavestrand — Console audio visualizer powering reactive desktop elements.
+- **[Fastfetch](https://github.com/fastfetch-cli/fastfetch)** by Linus Dierheimer — High-performance system information tool.
+- **[Starship](https://starship.rs/)** & **[Fish Shell](https://fishshell.com/)** — Fast customizable prompt and modern interactive command line.
+- **[Kitty](https://github.com/kovidgoyal/kitty)** by Kovid Goyal — GPU-accelerated terminal emulator.
+- **[cliphist](https://github.com/sentriz/cliphist)** & **[Fuzzel](https://codeberg.org/dnkl/fuzzel)** — Wayland clipboard history management and lightweight app launcher.
+- **Artwork & Media**:
+  - Starry Night anime aesthetic wallpaper illustration by **[@hopestudio](https://x.com/hopestudio)** (featured in screenshots).
+  - Saiki Kusuo artwork (*The Disastrous Life of Saiki K.*) by Shūichi Asō.
+
