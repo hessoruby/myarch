@@ -3,6 +3,9 @@
 Personal Arch Linux desktop customizations for the end-4 Hyprland and
 Quickshell setup.
 
+![Desktop](screenshots/desktop.png)
+![Desktop Widgets](screenshots/desktop-widgets.png)
+
 ## Included
 
 - Hyprland custom keybindings, startup hooks, and layer rules
