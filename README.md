@@ -13,7 +13,8 @@ Quickshell setup.
 - Game Mode toggle with wallpaper suspension and power profile switching (`Super+F10` or `gamemode` alias)
 - VR / Meta Quest 3 Mixed Reality launcher (`Super+F11` or `vr` alias)
 - Quickshell GitHub contribution heatmap
-- Customized clock, alarm, itch.io widget, lock screen, and background layout
+- Celestial day/night clock with alarm, reactive audio constellation, and network comet
+- Crisp ChatGPT launcher icon, itch.io widget, lock screen, and background layout
 - Fastfetch system dashboard with boot time, dual GPUs, zram, disk, battery, and network status
 - Interactive Fish shell with a single startup dashboard, Starship, workflow aliases, and enhanced `eza` commands
 - Kitty layout with tuned opacity, padding, tabs, splits, navigation, and font sizing
@@ -53,7 +54,7 @@ Supported formats are MP4, WebM, MKV, MOV, AVI, and GIF. Press
 - `mpvpaper`
 - `hyprsunset`
 - `powerprofilesctl`
-- `cliphist`, `fuzzel`, `fastfetch`, `fish`, `starship`
+- `cliphist`, `fuzzel`, `fastfetch`, `fish`, `starship`, `cava`
 - `jq`, `flock`, and standard GNU/Linux utilities
 
 The tracked paths mirror their locations under `$HOME`, making it clear where
