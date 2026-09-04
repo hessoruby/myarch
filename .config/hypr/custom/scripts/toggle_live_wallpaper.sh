@@ -4,7 +4,7 @@ set -euo pipefail
 state_dir="${XDG_STATE_HOME:-$HOME/.local/state}"
 selection_file="$state_dir/live-wallpaper-selection"
 wall_dir="$HOME/.local/share/live-wallpapers"
-restore_script="$HOME/.config/hypr/custom/scripts/__restore_video_wallpaper.sh"
+switchwall="$HOME/.config/quickshell/ii/scripts/colors/switchwall.sh"
 mkdir -p "$state_dir" "$wall_dir"
 
 mapfile -d '' wallpapers < <(find "$wall_dir" -maxdepth 1 -type f \
@@ -17,6 +17,9 @@ if ((${#wallpapers[@]} == 0)); then
 fi
 
 current="$(sed -n '1p' "$selection_file" 2>/dev/null || true)"
+if [[ -n "$current" ]]; then
+    current="$(basename -- "$current")"
+fi
 next_index=0
 for index in "${!wallpapers[@]}"; do
     if [[ "${wallpapers[$index]}" == "$current" ]]; then
@@ -27,5 +30,5 @@ done
 
 next="${wallpapers[$next_index]}"
 printf '%s\n' "$next" >"$selection_file"
+"$switchwall" --image "$wall_dir/$next"
 notify-send -a "Live Wallpaper" "Wallpaper switched" "$next" 2>/dev/null || true
-exec "$restore_script"
