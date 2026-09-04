@@ -2,10 +2,10 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import Quickshell.Services.Mpris
 import qs.services
 import qs.modules.common
+import qs.modules.common.widgets
 import qs.modules.common.functions
 
 Item {
@@ -32,34 +32,29 @@ Item {
         if (!playing) resetPoints();
     }
 
-    Process {
-        id: cavaProc
-        running: root.playing && root.visible
-        command: ["cava", "-p", FileUtils.trimFileProtocol(Quickshell.shellPath("scripts/cava/raw_output_config.txt"))]
-        stdout: SplitParser {
-            onRead: data => {
-                const raw = data.split(";").map(value => Number(value.trim())).filter(value => !isNaN(value));
-                if (raw.length === 0) return;
-
-                const next = [];
-                const count = 17;
-                for (let i = 0; i < count; ++i) {
-                    const rawIndex = Math.min(raw.length - 1, Math.floor(i * raw.length / count));
-                    const target = Math.max(0, Math.min(1, raw[rawIndex] / 1000));
-                    const previous = root.visualizerPoints[i] ?? 0;
-                    next.push(previous * 0.48 + target * 0.52);
-                }
-                root.visualizerPoints = next;
-                root.phase += 0.12;
-                constellation.requestPaint();
+    Connections {
+        target: Cava
+        function onPointsChanged() {
+            const raw = Cava.points;
+            if (raw.length === 0) return;
+            const next = [];
+            const count = 17;
+            for (let i = 0; i < count; ++i) {
+                const rawIndex = Math.min(raw.length - 1, Math.floor(i * raw.length / count));
+                const target = Math.max(0, Math.min(1, raw[rawIndex] / 1000));
+                const previous = root.visualizerPoints[i] ?? 0;
+                next.push(previous * 0.48 + target * 0.52);
             }
+            root.visualizerPoints = next;
+            root.phase += 0.12;
+            constellation.requestPaint();
         }
     }
 
     Timer {
         interval: 650
         repeat: true
-        running: !root.playing
+        running: !root.playing && !Cava.performanceSuppressed
         onTriggered: {
             root.phase += 0.16;
             constellation.requestPaint();
@@ -135,6 +130,10 @@ Item {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
         enabled: root.activePlayer !== null
-        onClicked: MprisController.togglePlaying()
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: event => {
+            if (event.button === Qt.RightButton) MprisController.togglePlaying();
+            else GlobalStates.mediaControlsOpen = !GlobalStates.mediaControlsOpen;
+        }
     }
 }

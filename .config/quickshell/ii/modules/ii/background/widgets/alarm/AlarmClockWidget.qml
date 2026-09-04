@@ -41,15 +41,15 @@ AbstractBackgroundWidget {
         return "NIGHT";
     }
     readonly property bool nightMode: solarPhase === "NIGHT"
-    readonly property color skyTop: solarPhase === "DAWN" ? "#342a61"
-        : solarPhase === "DAYLIGHT" ? "#083766"
-        : solarPhase === "SUNSET" ? "#321a51"
-        : "#071426"
-    readonly property color skyBottom: solarPhase === "DAWN" ? "#c86f75"
-        : solarPhase === "DAYLIGHT" ? "#0b6c91"
-        : solarPhase === "SUNSET" ? "#a64063"
-        : "#102f55"
-    readonly property color celestialAccent: solarPhase === "NIGHT" ? "#c8e7ff" : "#ffd36b"
+    readonly property color skyTop: solarPhase === "DAWN" ? "#081b3d"
+        : solarPhase === "DAYLIGHT" ? "#072957"
+        : solarPhase === "SUNSET" ? "#071a3a"
+        : "#040d21"
+    readonly property color skyBottom: solarPhase === "DAWN" ? "#0b5678"
+        : solarPhase === "DAYLIGHT" ? "#087aa1"
+        : solarPhase === "SUNSET" ? "#0a4f75"
+        : "#0a2d58"
+    readonly property color celestialAccent: solarPhase === "NIGHT" ? "#a9ddff" : "#ffd166"
     readonly property real starsOpacity: solarPhase === "NIGHT" ? 0.92
         : solarPhase === "SUNSET" ? 0.48
         : solarPhase === "DAWN" ? 0.30
@@ -86,7 +86,7 @@ AbstractBackgroundWidget {
     Timer {
         interval: 1000
         repeat: true
-        running: true
+        running: root.visible && !Cava.performanceSuppressed
         onTriggered: {
             root.currentDate = new Date();
             root.animationTick++;
@@ -111,7 +111,7 @@ AbstractBackgroundWidget {
         radius: 30
         clip: true
         border.width: 1
-        border.color: root.alphaColor(root.containsMouse ? root.celestialAccent : "#d9efff",
+        border.color: root.alphaColor(root.containsMouse ? root.celestialAccent : "#69c7ff",
                                       root.containsMouse ? 0.72 : 0.24)
         gradient: Gradient {
             GradientStop {

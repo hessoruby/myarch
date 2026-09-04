@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services
 
 Singleton {
     id: root
@@ -64,7 +65,7 @@ Singleton {
         running: true
         onTriggered: {
             root.sample();
-            interval = 1000;
+            interval = Battery.available && !Battery.isPluggedIn ? 2500 : 1000;
         }
     }
 

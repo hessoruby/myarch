@@ -164,6 +164,7 @@ Singleton {
             property JsonObject background: JsonObject {
                 property JsonObject widgets: JsonObject {
                     property JsonObject githubHeatmap: JsonObject {
+                        property list<string> screenList: []
                         property bool enable: true
                         property string placementStrategy: "free"
                         property string username: "__MYARCH_GITHUB_USERNAME__"
@@ -172,6 +173,7 @@ Singleton {
                         property real y: 120
                     }
                     property JsonObject itchWidget: JsonObject {
+                        property list<string> screenList: []
                         property bool enable: true
                         property string placementStrategy: "free"
                         property string url: "https://itch.io/"
@@ -179,6 +181,7 @@ Singleton {
                         property real y: 92
                     }
                     property JsonObject alarmClock: JsonObject {
+                        property list<string> screenList: []
                         property bool enable: true
                         property string placementStrategy: "free"
                         property bool alarmEnabled: false
@@ -188,6 +191,7 @@ Singleton {
                         property real y: 92
                     }
                     property JsonObject clock: JsonObject {
+                        property list<string> screenList: []
                         property bool enable: true
                         property bool showOnlyWhenLocked: false
                         property string placementStrategy: "leastBusy" // "free", "leastBusy", "mostBusy"
@@ -228,6 +232,7 @@ Singleton {
                         }
                     }
                     property JsonObject weather: JsonObject {
+                        property list<string> screenList: []
                         property bool enable: false
                         property string placementStrategy: "free" // "free", "leastBusy", "mostBusy"
                         property real x: 400
@@ -236,6 +241,7 @@ Singleton {
                 }
                 property string wallpaperPath: ""
                 property string thumbnailPath: ""
+                property bool externalWallpaper: false
                 property bool hideWhenFullscreen: true
                 property JsonObject parallax: JsonObject {
                     property bool vertical: false
@@ -261,7 +267,7 @@ Singleton {
                 property int cornerStyle: 0 // 0: Hug | 1: Float | 2: Plain rectangle
                 property bool floatStyleShadow: true // Show shadow behind bar when cornerStyle == 1 (Float)
                 property bool borderless: false // true for no grouping of items
-                property string topLeftIcon: "spark" // Options: "distro" or any icon name in ~/.config/quickshell/ii/assets/icons
+                property string topLeftIcon: "openai" // Options: "distro" or any icon name in ~/.config/quickshell/ii/assets/icons
                 property bool showBackground: true
                 property bool verbose: true
                 property bool vertical: false

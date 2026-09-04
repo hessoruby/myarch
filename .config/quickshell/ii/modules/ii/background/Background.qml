@@ -38,11 +38,22 @@ Variants {
         // Workspaces
         property HyprlandMonitor monitor: Hyprland.monitorFor(modelData)
         property list<var> relevantWindows: HyprlandData.windowList.filter(win => win.monitor == monitor?.id && win.workspace.id >= 0).sort((a, b) => a.workspace.id - b.workspace.id)
+        property list<var> activeWorkspaceWindows: relevantWindows.filter(win => win.workspace.id === monitor?.activeWorkspace?.id)
+        readonly property bool smartWidgetsVisible: GlobalStates.screenLocked || (
+            activeWorkspaceWindows.length === 0
+            && !GlobalStates.mediaControlsOpen
+            && !GlobalStates.overviewOpen
+            && !GlobalStates.sidebarRightOpen)
+        function widgetMatchesMonitor(entry) {
+            const requestedScreens = entry?.screenList ?? entry?.monitors ?? [];
+            return requestedScreens.length === 0 || requestedScreens.includes(modelData.name);
+        }
         property int firstWorkspaceId: relevantWindows[0]?.workspace.id || 1
         property int lastWorkspaceId: relevantWindows[relevantWindows.length - 1]?.workspace.id || 10
         property int workspaceChunkSize: Config?.options.bar.workspaces.shown ?? 10
         property int totalWorkspaces: Math.ceil(lastWorkspaceId / workspaceChunkSize) * workspaceChunkSize
         // Wallpaper
+        property bool externalWallpaper: Config.options.background.externalWallpaper
         property bool wallpaperIsVideo: Config.options.background.wallpaperPath.endsWith(".mp4") || Config.options.background.wallpaperPath.endsWith(".webm") || Config.options.background.wallpaperPath.endsWith(".mkv") || Config.options.background.wallpaperPath.endsWith(".avi") || Config.options.background.wallpaperPath.endsWith(".mov")
         property string wallpaperPath: wallpaperIsVideo ? Config.options.background.thumbnailPath : Config.options.background.wallpaperPath
         property bool wallpaperSafetyTriggered: {
@@ -134,9 +145,9 @@ Variants {
             StyledImage {
                 id: wallpaper
                 visible: opacity > 0 && !blurLoader.active
-                opacity: (status === Image.Ready && !bgRoot.wallpaperIsVideo) ? 1 : 0
+                opacity: (status === Image.Ready && !bgRoot.wallpaperIsVideo && !bgRoot.externalWallpaper) ? 1 : 0
                 cache: false
-                smooth: false
+                smooth: true
 
                 property int workspaceIndex: (bgRoot.monitor.activeWorkspace?.id ?? 1) - 1
                 property real middleFraction: 0.5
@@ -183,7 +194,7 @@ Variants {
                     return - bgRoot.parallaxTotalPixelsY * usedFractionY;
                 }
 
-                source: bgRoot.wallpaperSafetyTriggered ? "" : bgRoot.wallpaperPath
+                source: (bgRoot.externalWallpaper || bgRoot.wallpaperSafetyTriggered) ? "" : bgRoot.wallpaperPath
                 fillMode: Image.PreserveAspectCrop
                 Behavior on x {
                     NumberAnimation {
@@ -258,7 +269,9 @@ Variants {
                 }
 
                 FadeLoader {
-                    shown: Config.options.background.widgets.githubHeatmap.enable
+                    shown: bgRoot.smartWidgetsVisible
+                        && bgRoot.widgetMatchesMonitor(Config.options.background.widgets.githubHeatmap)
+                        && Config.options.background.widgets.githubHeatmap.enable
                         && (Config.options.background.widgets.githubHeatmap.workspace === 0
                             || bgRoot.monitor?.activeWorkspace?.id === Config.options.background.widgets.githubHeatmap.workspace)
                     sourceComponent: GithubHeatmapWidget {
@@ -271,7 +284,9 @@ Variants {
                 }
 
                 FadeLoader {
-                    shown: Config.options.background.widgets.weather.enable
+                    shown: bgRoot.smartWidgetsVisible
+                        && bgRoot.widgetMatchesMonitor(Config.options.background.widgets.weather)
+                        && Config.options.background.widgets.weather.enable
                     sourceComponent: WeatherWidget {
                         screenWidth: bgRoot.screen.width
                         screenHeight: bgRoot.screen.height
@@ -282,7 +297,9 @@ Variants {
                 }
 
                 FadeLoader {
-                    shown: Config.options.background.widgets.itchWidget.enable
+                    shown: bgRoot.smartWidgetsVisible
+                        && bgRoot.widgetMatchesMonitor(Config.options.background.widgets.itchWidget)
+                        && Config.options.background.widgets.itchWidget.enable
                     sourceComponent: ItchWidget {
                         screenWidth: bgRoot.screen.width
                         screenHeight: bgRoot.screen.height
@@ -293,7 +310,9 @@ Variants {
                 }
 
                 FadeLoader {
-                    shown: Config.options.background.widgets.alarmClock.enable
+                    shown: bgRoot.smartWidgetsVisible
+                        && bgRoot.widgetMatchesMonitor(Config.options.background.widgets.alarmClock)
+                        && Config.options.background.widgets.alarmClock.enable
                     sourceComponent: AlarmClockWidget {
                         screenWidth: bgRoot.screen.width
                         screenHeight: bgRoot.screen.height
@@ -304,7 +323,9 @@ Variants {
                 }
 
                 FadeLoader {
-                    shown: Config.options.background.widgets.clock.enable
+                    shown: bgRoot.smartWidgetsVisible
+                        && bgRoot.widgetMatchesMonitor(Config.options.background.widgets.clock)
+                        && Config.options.background.widgets.clock.enable
                     sourceComponent: ClockWidget {
                         screenWidth: bgRoot.screen.width
                         screenHeight: bgRoot.screen.height

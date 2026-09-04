@@ -11,6 +11,7 @@ import qs.modules.common.panels.lock
 import qs.modules.ii.bar as Bar
 import Quickshell
 import Quickshell.Services.SystemTray
+import Quickshell.Services.Mpris
 
 MouseArea {
     id: root
@@ -18,6 +19,8 @@ MouseArea {
     property bool active: false
     property bool showInputField: active || context.currentText.length > 0
     readonly property bool requirePasswordToPower: Config.options.lock.security.requirePasswordToPower
+    readonly property var lockPlayer: MprisController.activePlayer
+    readonly property real lunarPhase: ((Date.now() / 86400000 - 6.5) % 29.53059 + 29.53059) % 29.53059 / 29.53059
 
     // Force focus on entry
     function forceFieldFocus() {
@@ -96,9 +99,167 @@ MouseArea {
     //     }
     // }
 
+    Item {
+        id: celestialDashboard
+        anchors {
+            horizontalCenter: parent.horizontalCenter
+            verticalCenter: parent.verticalCenter
+            verticalCenterOffset: -92
+        }
+        width: 520
+        height: 280
+        opacity: root.toolbarOpacity
+        scale: root.toolbarScale
+
+        ColumnLayout {
+            anchors.fill: parent
+            spacing: 8
+
+            RowLayout {
+                Layout.alignment: Qt.AlignHCenter
+                spacing: 16
+                Item {
+                    implicitWidth: 62
+                    implicitHeight: 62
+                    Canvas {
+                        anchors.fill: parent
+                        onPaint: {
+                            const ctx = getContext("2d");
+                            const r = 27;
+                            const p = root.lunarPhase;
+                            ctx.clearRect(0, 0, width, height);
+                            ctx.beginPath();
+                            ctx.arc(width / 2, height / 2, r, 0, Math.PI * 2);
+                            ctx.fillStyle = Qt.rgba(Appearance.m3colors.m3onSurface.r, Appearance.m3colors.m3onSurface.g, Appearance.m3colors.m3onSurface.b, 0.16);
+                            ctx.fill();
+                            ctx.save();
+                            ctx.beginPath();
+                            ctx.arc(width / 2, height / 2, r, 0, Math.PI * 2);
+                            ctx.clip();
+                            ctx.fillStyle = Appearance.m3colors.m3primary;
+                            ctx.fillRect(4, 4, 54 * Math.abs(1 - 2 * p), 54);
+                            ctx.restore();
+                        }
+                    }
+                }
+                ColumnLayout {
+                    spacing: -5
+                    StyledText {
+                        text: DateTime.time
+                        font.pixelSize: 76
+                        font.weight: Font.Light
+                        font.letterSpacing: -3
+                        color: "#f4f8ff"
+                    }
+                    StyledText {
+                        Layout.alignment: Qt.AlignHCenter
+                        text: DateTime.longDate.toUpperCase() + "  ·  MOON " + Math.round(root.lunarPhase * 100) + "%"
+                        font.pixelSize: 10
+                        font.letterSpacing: 1.5
+                        color: Appearance.m3colors.m3primary
+                    }
+                }
+            }
+
+            Item { Layout.fillHeight: true }
+
+            Rectangle {
+                visible: root.lockPlayer !== null
+                Layout.alignment: Qt.AlignHCenter
+                implicitWidth: 390
+                implicitHeight: 76
+                radius: 24
+                color: Qt.rgba(Appearance.m3colors.m3surface.r, Appearance.m3colors.m3surface.g, Appearance.m3colors.m3surface.b, 0.82)
+                border.width: 1
+                border.color: Qt.rgba(Appearance.m3colors.m3primary.r, Appearance.m3colors.m3primary.g, Appearance.m3colors.m3primary.b, 0.34)
+
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.margins: 10
+                    spacing: 11
+                    Rectangle {
+                        Layout.fillHeight: true
+                        implicitWidth: height
+                        radius: 16
+                        color: Appearance.colors.colLayer2
+                        clip: true
+                        StyledImage {
+                            anchors.fill: parent
+                            source: root.lockPlayer?.trackArtUrl ?? ""
+                            fillMode: Image.PreserveAspectCrop
+                        }
+                    }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: -1
+                        StyledText {
+                            Layout.fillWidth: true
+                            text: root.lockPlayer?.trackTitle || "Nothing playing"
+                            elide: Text.ElideRight
+                            font.pixelSize: Appearance.font.pixelSize.normal
+                            font.weight: Font.DemiBold
+                            color: Appearance.colors.colOnLayer0
+                        }
+                        StyledText {
+                            Layout.fillWidth: true
+                            text: root.lockPlayer?.trackArtist ?? ""
+                            elide: Text.ElideRight
+                            font.pixelSize: Appearance.font.pixelSize.smaller
+                            color: Appearance.colors.colSubtext
+                        }
+                    }
+                    RippleButton {
+                        implicitWidth: 40
+                        implicitHeight: 40
+                        buttonRadius: 20
+                        onClicked: MprisController.previous()
+                        contentItem: MaterialSymbol { anchors.centerIn: parent; text: "skip_previous"; iconSize: 20; color: Appearance.colors.colOnLayer0 }
+                    }
+                    RippleButton {
+                        implicitWidth: 44
+                        implicitHeight: 44
+                        buttonRadius: 22
+                        colBackground: Appearance.m3colors.m3primary
+                        onClicked: MprisController.togglePlaying()
+                        contentItem: MaterialSymbol {
+                            anchors.centerIn: parent
+                            text: MprisController.isPlaying ? "pause" : "play_arrow"
+                            iconSize: 24
+                            color: Appearance.m3colors.m3onPrimary
+                        }
+                    }
+                    RippleButton {
+                        implicitWidth: 40
+                        implicitHeight: 40
+                        buttonRadius: 20
+                        onClicked: MprisController.next()
+                        contentItem: MaterialSymbol { anchors.centerIn: parent; text: "skip_next"; iconSize: 20; color: Appearance.colors.colOnLayer0 }
+                    }
+                }
+            }
+        }
+    }
+
+    Rectangle {
+        anchors {
+            horizontalCenter: parent.horizontalCenter
+            bottom: mainIsland.top
+            bottomMargin: 10
+        }
+        width: 340
+        height: 2
+        gradient: Gradient {
+            orientation: Gradient.Horizontal
+            GradientStop { position: 0; color: "transparent" }
+            GradientStop { position: 0.5; color: Appearance.m3colors.m3primary }
+            GradientStop { position: 1; color: "transparent" }
+        }
+    }
+
     // Main toolbar: password box
     Toolbar {
         id: mainIsland
+        colBackground: Qt.rgba(Appearance.m3colors.m3surface.r, Appearance.m3colors.m3surface.g, Appearance.m3colors.m3surface.b, 0.88)
         anchors {
             horizontalCenter: parent.horizontalCenter
             bottom: parent.bottom
@@ -130,6 +291,7 @@ MouseArea {
 
         ToolbarTextField {
             id: passwordBox
+            colBackground: Qt.rgba(Appearance.m3colors.m3primaryContainer.r, Appearance.m3colors.m3primaryContainer.g, Appearance.m3colors.m3primaryContainer.b, 0.42)
             Layout.rightMargin: -Layout.leftMargin
             placeholderText: GlobalStates.screenUnlockFailed ? Translation.tr("Incorrect password") : Translation.tr("Enter password")
 

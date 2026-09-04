@@ -154,6 +154,11 @@ Item { // Bar content region
             id: leftCenterGroup
             anchors.verticalCenter: parent.verticalCenter
 
+            FocusOrbit {
+                visible: TimerService.pomodoroRunning
+                Layout.alignment: Qt.AlignVCenter
+            }
+
             Resources {
                 alwaysShowAllResources: root.useShortenedForm === 2
                 Layout.fillWidth: root.useShortenedForm === 2
