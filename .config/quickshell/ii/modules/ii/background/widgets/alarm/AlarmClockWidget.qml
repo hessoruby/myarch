@@ -41,14 +41,12 @@ AbstractBackgroundWidget {
         return "NIGHT";
     }
     readonly property bool nightMode: solarPhase === "NIGHT"
-    readonly property color skyTop: solarPhase === "DAWN" ? "#081b3d"
-        : solarPhase === "DAYLIGHT" ? "#072957"
-        : solarPhase === "SUNSET" ? "#071a3a"
-        : "#040d21"
-    readonly property color skyBottom: solarPhase === "DAWN" ? "#0b5678"
-        : solarPhase === "DAYLIGHT" ? "#087aa1"
-        : solarPhase === "SUNSET" ? "#0a4f75"
-        : "#0a2d58"
+    // Neutral translucent glass lets the wallpaper provide the dominant colour.
+    readonly property color skyTop: Qt.rgba(0.012, 0.025, 0.055, 0.68)
+    readonly property color skyBottom: solarPhase === "DAWN" ? Qt.rgba(0.025, 0.10, 0.18, 0.50)
+        : solarPhase === "DAYLIGHT" ? Qt.rgba(0.02, 0.12, 0.22, 0.46)
+        : solarPhase === "SUNSET" ? Qt.rgba(0.025, 0.07, 0.15, 0.50)
+        : Qt.rgba(0.01, 0.04, 0.10, 0.56)
     readonly property color celestialAccent: solarPhase === "NIGHT" ? "#a9ddff" : "#ffd166"
     readonly property real starsOpacity: solarPhase === "NIGHT" ? 0.92
         : solarPhase === "SUNSET" ? 0.48
@@ -97,10 +95,10 @@ AbstractBackgroundWidget {
     DropShadow {
         anchors.fill: card
         source: card
-        verticalOffset: 12
-        radius: 24
+        verticalOffset: 7
+        radius: 18
         samples: 31
-        color: "#72000000"
+        color: "#50000000"
         transparentBorder: true
     }
 
@@ -108,7 +106,7 @@ AbstractBackgroundWidget {
         id: card
         anchors.fill: parent
         anchors.margins: 7
-        radius: 30
+        radius: 22
         clip: true
         border.width: 1
         border.color: root.alphaColor(root.containsMouse ? root.celestialAccent : "#69c7ff",
@@ -128,7 +126,7 @@ AbstractBackgroundWidget {
 
         Rectangle {
             anchors.fill: parent
-            color: root.alphaColor("#020817", 0.14)
+            color: root.alphaColor("#020817", 0.06)
         }
 
         Repeater {
