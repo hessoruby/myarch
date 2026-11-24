@@ -19,19 +19,20 @@ xdg_runtime = os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
 restore_script = os.path.expanduser("~/.config/hypr/custom/scripts/__restore_video_wallpaper.sh")
 
 def find_socket():
-    hypr_dir = os.path.join(xdg_runtime, "hypr")
-    if not os.path.isdir(hypr_dir):
+    signature = os.environ.get("HYPRLAND_INSTANCE_SIGNATURE")
+    if not signature:
         return None
-    for root, dirs, files in os.walk(hypr_dir):
-        if ".socket2.sock" in files:
-            return os.path.join(root, ".socket2.sock")
-    return None
+    path = os.path.join(xdg_runtime, "hypr", signature, ".socket2.sock")
+    return path if os.path.exists(path) else None
 
 sock_path = find_socket()
+for _ in range(15):
+    if sock_path:
+        break
+    time.sleep(2)
+    sock_path = find_socket()
 if not sock_path:
-    # Fallback if socket2 is not found
-    while True:
-        time.sleep(10)
+    sys.exit("Hyprland event socket was not found for this session")
 
 s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
 try:

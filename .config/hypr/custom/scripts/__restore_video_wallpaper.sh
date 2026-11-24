@@ -6,8 +6,13 @@ selection_file="$state_dir/live-wallpaper-selection"
 wall_dir="$HOME/.local/share/live-wallpapers"
 log="$state_dir/mpvpaper.log"
 lock_file="$state_dir/live-wallpaper.lock"
-player="$HOME/.local/bin/mpvpaper"
+player="$(command -v mpvpaper || true)"
+player="${player:-$HOME/.local/bin/mpvpaper}"
 mkdir -p "$state_dir" "$wall_dir"
+if [[ ! -x "$player" ]]; then
+    printf 'mpvpaper executable not found\n' >"$log"
+    exit 1
+fi
 exec 9>"$lock_file"
 flock -w 5 9 || exit 1
 

@@ -3,27 +3,32 @@ set -euo pipefail
 
 repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 backup_root="${XDG_STATE_HOME:-$HOME/.local/state}/myarch-backups/$(date +%Y%m%d-%H%M%S)"
-github_username="${MYARCH_GITHUB_USERNAME:-${USER:-}}"
 dry_run=false
 
-if [[ "${1:-}" == "--dry-run" ]]; then
+if (($# == 1)) && [[ "$1" == "--dry-run" ]]; then
     dry_run=true
 elif (($# != 0)); then
     printf 'Usage: %s [--dry-run]\n' "$0" >&2
     exit 2
 fi
 
-for command in bash cp install sed; do
+for command in bash cp install stat cmp mkdir dirname mktemp; do
     command -v "$command" >/dev/null || {
         printf 'Missing required command: %s\n' "$command" >&2
         exit 1
     }
 done
 
-mapfile -d '' files < <(
-    cd "$repo_dir"
-    find .config .local -type f -print0 | sort -z
-)
+mapfile -t files < "$repo_dir/install-files.txt"
+for relative in "${files[@]}"; do
+    if [[ ! -f "$repo_dir/$relative" ]]; then
+        printf 'Missing customization file: %s\n' "$relative" >&2
+        exit 1
+    fi
+done
+
+# Reserve a unique backup directory lazily, only if a changed file needs it.
+backup_reserved=false
 
 printf 'Installing %d customization files into %s\n' "${#files[@]}" "$HOME"
 for relative in "${files[@]}"; do
@@ -36,6 +41,11 @@ for relative in "${files[@]}"; do
     fi
 
     if [[ -e "$target_file" ]] && ! cmp -s "$source_file" "$target_file"; then
+        if ! $backup_reserved; then
+            mkdir -p "$(dirname -- "$backup_root")"
+            backup_root="$(mktemp -d "$backup_root-XXXXXX")"
+            backup_reserved=true
+        fi
         backup_file="$backup_root/$relative"
         mkdir -p "$(dirname -- "$backup_file")"
         cp -a -- "$target_file" "$backup_file"
@@ -45,10 +55,6 @@ for relative in "${files[@]}"; do
 done
 
 if ! $dry_run; then
-    config_file="$HOME/.config/quickshell/ii/modules/common/Config.qml"
-    if [[ -f "$config_file" ]]; then
-        sed -i "s/__MYARCH_GITHUB_USERNAME__/${github_username//\//\\/}/g" "$config_file"
-    fi
     printf 'Installed successfully. Backups, when needed: %s\n' "$backup_root"
     printf 'Add live wallpapers with: add-live-wallpaper /path/to/video.mp4\n'
 fi

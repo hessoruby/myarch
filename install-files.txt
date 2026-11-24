@@ -1,0 +1,13 @@
+.config/fastfetch/config.jsonc
+.config/fish/config.fish
+.config/hypr/custom/keybinds.lua
+.config/hypr/custom/rules.lua
+.config/hypr/custom/scripts/__restore_video_wallpaper.sh
+.config/hypr/custom/scripts/game_mode_toggle.sh
+.config/hypr/custom/scripts/launch_vr_workspace.sh
+.config/hypr/custom/scripts/toggle_live_wallpaper.sh
+.config/hypr/custom/scripts/toggle_nightlight.sh
+.config/hypr/custom/scripts/watch_wallpaper_monitors.sh
+.config/hypr/custom/variables.lua
+.config/kitty/kitty.conf
+.local/bin/add-live-wallpaper
